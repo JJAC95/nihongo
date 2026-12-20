@@ -1,0 +1,72 @@
+# Japanese for the trip: plan (draft)
+
+## Problem
+- Duolingo teaches sentences I won't need ("I watch soccer", "I live here").
+- Hiragana comes too slowly: I pick a few up, then lose them.
+- I want to understand *why* sentences are built the way they are, not just memorise them.
+
+## Three tracks, one app
+
+### 1. Conversation units (the main track)
+Not a phrasebook. Ordering and directions are already covered from the last trip.
+The aim is to hold a real back-and-forth: understand the reply and keep it going.
+
+Units by conversation topic, each teaching 2–3 sentence patterns (see track 3):
+1. Introducing yourself properly: name, where from, job, "I'm learning Japanese"
+2. Talking about the trip: how long, where I've been, where I'm going next
+3. Likes and opinions: food, places, "what do you recommend?", "it was delicious/amazing"
+4. Small talk with staff/locals at a bar or izakaya: "are you from here?", "how long have you…"
+5. Plans and wants: "I want to go to…", "what should I see in…?", "let's…"
+6. Past experiences: "yesterday I went…", "have you ever…?"
+7. Asking follow-up questions and keeping a conversation alive (hē, sō desu ka, naruhodo…)
+8. Surviving when lost in the conversation: "what does X mean?", "once more, slowly", "how do you say…?"
+
+Each unit = a few core patterns + ~20 words + short dialogues.
+Practice modes:
+- **Dialogue drill**: the app speaks the other person's line, you say your reply, then tap to check.
+- **Sentence builder**: one pattern, swap the words in and out ("I want to go to ___", "___ is delicious").
+- **Listening**: hear a native-style reply and pick what it meant. This is the part phrasebooks skip.
+
+Audio uses the phone's built-in Japanese voice (free, offline).
+Reviews are spaced: things you get wrong come back sooner.
+Pace: as fast as I like. Daily review, and the next unit opens when I finish one.
+
+### 2. Hiragana with the theory behind it
+Learn the system, not 46 separate shapes:
+- The grid: 5 vowels (a i u e o) × consonant rows (k, s, t, n, h, m, y, r, w). Learn the grid and you can *work out* most sounds.
+- The odd ones that break the pattern: shi, chi, tsu, fu, n
+- Dakuten (゛) turns k→g, s→z, t→d, h→b; handakuten (゜) turns h→p. One rule, 20+ new sounds.
+- Combos: きゃ kya, しゅ shu (yōon); small っ (double consonant); long vowels
+- Daily short drill (5 min), spaced, so nothing gets lost.
+
+### 3. How sentences work (grammar from the inside)
+Explained with the travel phrases from track 1, so the theory fits what you actually say:
+- Word order: verb at the end (subject, object, verb), and why that's flexible
+- Particles as "role tags": は wa (topic), が ga (subject), を o (object), に ni (target/time), で de (place of action/means), の no (possession/linking), も mo (also), へ e, と to, か ka (question)
+- は vs が, the classic confusion, with side-by-side examples
+- Politeness levels: です/ます vs plain form, and which one a tourist uses
+- Verb forms you need: ~ます, ~ません, ~ました, ~たい (want to), ~てください (please do)
+- Phrase breakdowns: e.g. 駅はどこですか = eki (station) + wa (as for) + doko (where) + desu (is) + ka (?)
+
+## Tech (proposed)
+- Trip: May/June 2027. Phone first.
+- One static web page (HTML + JS), no build step, designed for a phone screen.
+  "Add to home screen" makes it behave like an app and work offline.
+- Progress saved on the phone (localStorage).
+- Content kept in plain data files so it's easy to add units, words and dialogues.
+- Later, maybe: speech recognition to check what you say (works on Android Chrome, patchy on iPhone),
+  or an AI conversation partner (needs an API key and a small server, so not for v1).
+
+## Build steps (draft)
+1. App shell: phone layout, three tabs, spaced-review engine, progress saved.
+2. Hiragana: interactive grid + rule lessons + daily drill.
+3. Grammar explainers: particles, word order, です/ます, with tap-to-break-down sentences.
+4. Conversation unit 1 (introductions) with all three practice modes.
+5. Units 2–8, added over the following weeks.
+
+## Decided
+- Hiragana starts from zero (あいうえお), taught as a system. The ones I already know will just be easy reviews.
+- Android, so speech recognition (Chrome, ja-JP) is on the table for checking what I say.
+- Pace is mine: units unlock as I finish them, no schedule. More units get added when I run out.
+- Romaji: shown at first. A setting with three modes: Show / Hidden behind an eye icon (tap to peek) /
+  Auto (shown early, switches to the eye icon once I'm past an early unit).
