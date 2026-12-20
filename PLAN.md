@@ -62,11 +62,26 @@ Explained with the travel phrases from track 1, so the theory fits what you actu
 2. Hiragana: interactive grid + rule lessons + daily drill.
 3. Grammar explainers: particles, word order, です/ます, with tap-to-break-down sentences.
 4. Conversation unit 1 (introductions) with all three practice modes.
-5. Units 2–8, added over the following weeks.
+5. Katakana: same grid, rules and drills as hiragana, as a second kana course (menus, signs, loanwords).
+6. Units 2–8, added over the following weeks.
+7. Later: survival kanji (入口 entrance, 出口 exit, 駅 station, 円 yen, 男/女 toilets…).
 
 ## Later: polish
 - Bottom tab bar shifts sideways when switching tabs (seen on PC). Likely the scrollbar appearing
   on long pages (Kana) and not short ones (Today); `scrollbar-gutter: stable` on `html` should fix it.
+
+## QA
+Before each step's commit, fresh reviewers (no memory of how it was built) read the plan and everything
+built so far, then report: code bugs and how older pieces fit the new ones, Japanese accuracy, and how
+the screens look on a phone. Small fixes go in before the commit; bigger ones go in the step report.
+
+### Rules from the step 1–3 review
+- Lessons are only ever **added at the end** of a course: progress is stored as "lessons done" counts,
+  so inserting one in the middle would shift everyone's ticks.
+- Bump `VERSION` in sw.js on every release, and add any new file to its `FILES` list.
+- Step 4: romaji Auto mode should count finished Talk units (`done('talk')`), replacing the unused `unitsDone`.
+- Step 4: give dialogue lines short explicit ids, so fixing a typo doesn't reset that card's progress.
+- Step 5: make the Kana screens take the course as a parameter (grid, readings, cards), so katakana reuses them.
 
 ## Decided
 - Hiragana starts from zero (あいうえお), taught as a system. The ones I already know will just be easy reviews.

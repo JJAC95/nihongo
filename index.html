@@ -10,11 +10,11 @@
 <style>
   :root {
     --bg: #faf8f5; --fg: #1d1b19; --muted: #6b6560; --card: #fff; --line: #e4dfd8;
-    --accent: #b7282e; --good: #2f7d4f;
+    --accent: #b7282e; --good: #2f7d4f; --on-accent: #fff;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #161514; --fg: #f2eee9; --muted: #a39d96; --card: #221f1d; --line: #35312e; --accent: #e0545a; --good: #5cb882; }
+    :root { --bg: #161514; --fg: #f2eee9; --muted: #a39d96; --card: #221f1d; --line: #35312e; --accent: #e0545a; --good: #5cb882; --on-accent: #161514; }
   }
   * { box-sizing: border-box; }
   body {
@@ -38,10 +38,10 @@
   }
   nav a span { display: block; font-size: 22px; line-height: 1.3; }
   nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
-  a.icon { color: var(--fg); text-decoration: none; font-size: 24px; padding: 4px 8px; }
+  a.icon { color: var(--fg); text-decoration: none; font-size: 24px; padding: 4px 8px; min-width: 44px; min-height: 44px; text-align: center; }
   button {
     font: inherit; border: 0; border-radius: 12px; padding: 14px 18px; min-height: 48px;
-    background: var(--accent); color: #fff; cursor: pointer;
+    background: var(--accent); color: var(--on-accent); cursor: pointer;
   }
   button.secondary { background: var(--card); color: var(--fg); border: 1px solid var(--line); }
   button.good { background: var(--good); }
@@ -53,11 +53,12 @@
   }
   .jp { font-size: 64px; line-height: 1.2; }
   .jp.long { font-size: 28px; }
+  .jp.long, .exjp { word-break: keep-all; overflow-wrap: anywhere; } /* wrap only at the spaces between words */
   .answer { font-size: 22px; margin-top: 12px; }
   .note, .muted { color: var(--muted); font-size: 15px; }
   .romaji { color: var(--muted); font-size: 18px; min-height: 28px; }
-  .peek { background: none; color: var(--muted); min-height: 0; padding: 2px 8px; font-size: 18px; }
-  .speak { background: none; color: var(--accent); min-height: 0; padding: 4px; font-size: 22px; }
+  .peek { background: none; color: var(--muted); min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 18px; }
+  .speak { background: none; color: var(--accent); min-height: 44px; min-width: 44px; padding: 0; font-size: 22px; }
   .big { font-size: 48px; font-weight: 700; margin: 0; }
   label.opt {
     display: flex; gap: 12px; align-items: flex-start; padding: 14px; margin-bottom: 8px;
@@ -66,7 +67,7 @@
   label.opt input { margin-top: 5px; accent-color: var(--accent); }
   .wide { width: 100%; display: block; }
   a.btn {
-    background: var(--accent); color: #fff; text-decoration: none; text-align: center;
+    background: var(--accent); color: var(--on-accent); text-decoration: none; text-align: center;
     border-radius: 12px; padding: 14px 18px;
   }
   table.grid { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; margin-bottom: 8px; }
@@ -75,7 +76,7 @@
     background: var(--card); color: var(--fg); border: 1px solid var(--line); font-size: 24px; line-height: 1.1;
   }
   table.grid small { display: block; font-size: 11px; color: var(--muted); }
-  table.grid button.dim { opacity: .35; }
+  table.grid button.dim { opacity: .45; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin: 16px 0; }
   .tiles button { font-size: 13px; color: var(--muted); }
   .tiles .k { display: block; font-size: 28px; color: var(--fg); }
@@ -83,7 +84,22 @@
     display: flex; justify-content: space-between; gap: 12px; padding: 14px; margin-bottom: 8px;
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); text-decoration: none;
   }
-  .lesson.locked { opacity: .5; }
+  .lesson.locked { opacity: .7; border-style: dashed; }
+  a.back { display: inline-block; padding: 12px 0; }
+  .ex { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+  .exline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .exjp { font-size: 24px; }
+  .ex .romaji { min-height: 0; }
+  details summary { color: var(--accent); cursor: pointer; padding: 12px 0; font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg); font-size: 13px; line-height: 1.3;
+  }
+  .chip b { font-size: 20px; font-weight: 500; }
+  .chip small { color: var(--muted); }
+  .chip.particle { border-color: var(--accent); }
+  .chip.particle b, .chip.particle i { color: var(--accent); }
   h2 { margin: 24px 0 12px; }
   h3 { margin: 16px 0 8px; font-size: 16px; }
 </style>
@@ -95,10 +111,10 @@
 </header>
 <main id="view"></main>
 <nav>
-  <a href="#today"><span>今</span>Today</a>
-  <a href="#kana"><span>あ</span>Kana</a>
-  <a href="#grammar"><span>は</span>Grammar</a>
-  <a href="#talk"><span>話</span>Talk</a>
+  <a href="#today"><span aria-hidden="true" lang="ja">今</span>Today</a>
+  <a href="#kana"><span aria-hidden="true" lang="ja">あ</span>Kana</a>
+  <a href="#grammar"><span aria-hidden="true" lang="ja">は</span>Grammar</a>
+  <a href="#talk"><span aria-hidden="true" lang="ja">話</span>Talk</a>
 </nav>
 <script type="module" src="app.js"></script>
 </body>

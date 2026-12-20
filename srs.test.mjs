@@ -1,9 +1,15 @@
 import assert from 'node:assert';
-import { review, due, INTERVALS } from './srs.js';
+import { review, due } from './srs.js';
 
-const now = 1_000_000;
-// New card, right: box 1, back tomorrow. Wrong: box 0, due right away.
-assert.deepEqual(review(undefined, true, now), { box: 1, due: now + INTERVALS[1] });
+const at = (d, h) => new Date(2027, 0, d, h).getTime(); // local time, January 2027
+const now = at(5, 21); // 9pm on the 5th
+
+// New card, right: box 1, due 4am tomorrow (not 9pm), so a morning review catches it.
+assert.deepEqual(review(undefined, true, now), { box: 1, due: at(6, 4) });
+// 2am still belongs to the day before: "tomorrow" is 4am, two hours away.
+assert.equal(review(undefined, true, at(6, 2)).due, at(6, 4));
+// Box 2 waits 3 days. Wrong: back to box 0, due right away.
+assert.deepEqual(review({ box: 1, due: now }, true, now), { box: 2, due: at(8, 4) });
 assert.deepEqual(review({ box: 4, due: 0 }, false, now), { box: 0, due: now });
 // Extra practice before it's due: right changes nothing, wrong still resets.
 assert.deepEqual(review({ box: 3, due: now + 5 }, true, now), { box: 3, due: now + 5 });

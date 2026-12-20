@@ -1,23 +1,24 @@
-// Offline support: serve saved copies first, refresh them in the background.
-// ponytail: new versions show on the *second* open after a deploy; add an "update ready" prompt if that bites.
-const CACHE = 'nihongo';
-// Keep this list in step with the app's files, or that file won't be there offline on first install.
-const FILES = ['./', 'index.html', 'app.js', 'srs.js', 'kana.js', 'manifest.json', 'icons/192.png', 'icons/512.png'];
+// Offline support. Each release is one complete, versioned set of files: a phone runs on the old set
+// until the new set has fully downloaded, so it never mixes old and new files.
+// Bump VERSION on every release: changing this file is also what tells phones an update exists.
+const VERSION = 3;
+const CACHE = 'nihongo-v' + VERSION;
+// Every file the app needs offline. Add new files here.
+const FILES = ['./', 'index.html', 'app.js', 'srs.js', 'kana.js', 'grammar.js', 'manifest.json', 'icons/192.png', 'icons/512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  // cache: 'reload' skips the browser's own HTTP cache, so this really is the new version.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
-self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => clients.claim())));
+
+// Saved copy first; the network only for anything not in the set.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.open(CACHE).then(async cache => {
-    const saved = await cache.match(e.request);
-    const fresh = fetch(e.request)
-      .then(res => { if (res.ok) cache.put(e.request, res.clone()); return res; })
-      .catch(() => saved);
-    e.waitUntil(fresh);
-    return saved || fresh;
-  }));
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request)));
 });

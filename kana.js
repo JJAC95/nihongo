@@ -13,7 +13,7 @@ const S = row('さしすせそ', 's', { し: ['shi', 'not "si": s softens before
 const T = row('たちつてと', 't', { ち: ['chi', 'not "ti": t softens before i'], つ: ['tsu', 'not "tu": t hisses before u'] });
 const N = row('なにぬねの', 'n');
 const H = row('はひふへほ', 'h', {
-  は: ['ha', 'read "wa" when it is the topic particle'], ふ: ['fu', 'not "hu": soft, between h and f, blow gently'],
+  は: ['ha', 'read "wa" as the topic particle, and in こんにちは / こんばんは'], ふ: ['fu', 'not "hu": soft, between h and f, blow gently'],
   へ: ['he', 'read "e" when it is the direction particle'],
 });
 const M = row('まみむめも', 'm');
@@ -43,7 +43,7 @@ const WORDS = [
   ['きって', 'kitte', 'stamp. Small っ = pause and double the next consonant'],
   ['ちょっと', 'chotto', 'a little / "it\'s a bit…" (polite no)'],
   ['ざっし', 'zasshi', 'magazine'],
-  ['おかあさん', 'okāsan', 'mother. あ after a long "a" = hold it'],
+  ['おかあさん', 'okāsan', 'mother. か + あ = a long "kā": hold it an extra beat'],
   ['おおきい', 'ōkii', 'big. Two お = long "o"'],
   ['がっこう', 'gakkō', 'school. おう is read as a long "o"'],
   ['せんせい', 'sensei', 'teacher. えい is usually a long "e"'],
