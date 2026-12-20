@@ -51,7 +51,7 @@ export const GRAMMAR = [
     ['なに:nani:what が おすすめ:osusume:recommended です:desu:is か', 'What do you recommend?'],
     ['すし:sushi:sushi が:::は also works, for contrast ("sushi, I like") すき:suki:liked です:desu:is', 'I like sushi.'],
     ['にほんご:nihongo:Japanese が:::は also works, for contrast すこし:sukoshi:a little わかります:wakarimasu:understand', 'I understand a little Japanese.'],
-    ['ちかく:chikaku:nearby に::in えき:eki:a station が あります:arimasu:there is か', 'Is there a station nearby?'],
+    ['ちかく:chikaku:nearby に::in えき:eki:a station が:::は also works ("is there one at all?") あります:arimasu:there is か', 'Is there a station nearby?'],
   ]),
   lesson('は vs が', ['は', 'が'], `
     <p><b>は</b>: "as for X…". X is already known; the important part comes <i>after</i> it.</p>

@@ -61,8 +61,9 @@ Explained with the travel phrases from track 1, so the theory fits what you actu
 1. App shell: phone layout, three tabs, spaced-review engine, progress saved.
 2. Hiragana: interactive grid + rule lessons + daily drill.
 3. Grammar explainers: particles, word order, です/ます, with tap-to-break-down sentences.
-4. Conversation unit 1 (introductions) with all three practice modes.
-5. Katakana: same grid, rules and drills as hiragana, as a second kana course (menus, signs, loanwords).
+4. Japanese reference (JAPANESE.md), then Katakana: a second kana course taught as "same grid and
+   rules, new shapes", next to the hiragana twins (menus, signs, loanwords).
+5. Conversation unit 1 (introductions) with all three practice modes.
 6. Units 2–8, added over the following weeks.
 7. Later: survival kanji (入口 entrance, 出口 exit, 駅 station, 円 yen, 男/女 toilets…).
 
@@ -84,6 +85,13 @@ the screens look on a phone. Small fixes go in before the commit; bigger ones go
 - Step 5: make the Kana screens take the course as a parameter (grid, readings, cards), so katakana reuses them.
 
 ## Decided
+- Kana (hiragana + katakana) is its own section, separate from the Talk units. Katakana is suggested,
+  not forced, once the basic hiragana grid is done.
+- Talk units list the kana/grammar lessons they lean on and nudge ("try katakana 1–3 first") if those
+  aren't done. A nudge with a link, never a lock.
+- Personal details (country, city, job) stay on the phone (an in-app "me" screen), never in the public repo.
+- Teach じゃないです; recognise じゃありません. Unverified staff phrases in JAPANESE.md stay marked until checked on the trip.
+- Every content writer and Japanese reviewer reads JAPANESE.md first; reviewers add new errors to its mistakes log.
 - Hiragana starts from zero (あいうえお), taught as a system. The ones I already know will just be easy reviews.
 - Android, so speech recognition (Chrome, ja-JP) is on the table for checking what I say.
 - Pace is mine: units unlock as I finish them, no schedule. More units get added when I run out.
