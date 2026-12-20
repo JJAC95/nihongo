@@ -64,6 +64,10 @@ Explained with the travel phrases from track 1, so the theory fits what you actu
 4. Conversation unit 1 (introductions) with all three practice modes.
 5. Units 2–8, added over the following weeks.
 
+## Later: polish
+- Bottom tab bar shifts sideways when switching tabs (seen on PC). Likely the scrollbar appearing
+  on long pages (Kana) and not short ones (Today); `scrollbar-gutter: stable` on `html` should fix it.
+
 ## Decided
 - Hiragana starts from zero (あいうえお), taught as a system. The ones I already know will just be easy reviews.
 - Android, so speech recognition (Chrome, ja-JP) is on the table for checking what I say.

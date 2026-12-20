@@ -5,6 +5,9 @@ const now = 1_000_000;
 // New card, right: box 1, back tomorrow. Wrong: box 0, due right away.
 assert.deepEqual(review(undefined, true, now), { box: 1, due: now + INTERVALS[1] });
 assert.deepEqual(review({ box: 4, due: 0 }, false, now), { box: 0, due: now });
+// Extra practice before it's due: right changes nothing, wrong still resets.
+assert.deepEqual(review({ box: 3, due: now + 5 }, true, now), { box: 3, due: now + 5 });
+assert.equal(review({ box: 3, due: now + 5 }, false, now).box, 0);
 // Top box stays at the top.
 assert.equal(review({ box: 5, due: 0 }, true, now).box, 5);
 
