@@ -86,7 +86,7 @@
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); text-decoration: none;
   }
   .lesson.locked { opacity: .7; border-style: dashed; }
-  a.back { display: inline-block; padding: 12px 0; }
+  a.back { display: inline-block; padding: 12px 24px 12px 0; }
   .ex { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
   .exline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .exjp { font-size: 24px; }
@@ -115,6 +115,20 @@
   ul.tips { padding-left: 20px; margin: 0 0 16px; }
   ul.tips li { margin-bottom: 6px; }
   ul.tips b { font-size: 20px; font-weight: 500; }
+  html { scrollbar-gutter: stable; } /* stops the page (and tab bar) shifting when a scrollbar appears */
+  .ex.them { margin-right: 32px; }
+  .ex.you { margin-left: 32px; border-color: var(--accent); }
+  button.choice { margin-bottom: 8px; text-align: left; }
+  .card hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+  .actions { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); background: var(--bg); padding: 8px 0; }
+  button.mic { margin-bottom: 8px; }
+  button.wrong { border-color: var(--accent); color: var(--accent); }
+  a.nudge.quiet { background: none; color: var(--accent); border: 1px solid var(--accent); font-weight: 400; }
+  label.field { display: block; margin-bottom: 16px; font-weight: 600; }
+  label.field input, label.field select {
+    display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; padding: 12px; min-height: 48px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  }
   h2 { margin: 24px 0 12px; }
   h3 { margin: 16px 0 8px; font-size: 16px; }
 </style>

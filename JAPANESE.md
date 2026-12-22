@@ -25,6 +25,7 @@ Append to it; don't rewrite history. Source keys like [TK-polite] point to §9.
    - Katakana foreign-sound combos: ファ fa, フィ fi, フェ fe, フォ fo, ティ ti, ディ di, トゥ tu, ドゥ du, ウィ wi, ウェ we, ウォ wo, シェ she, ジェ je, チェ che, ヴ vu (usually pronounced b). Write words as spelled on the sign: ウイスキー uisukī, not wisukī.
    - Compound loanwords split in romaji where the English words split: pointo kādo, mineraru wōtā, famirī māto.
    - Romaji word spacing follows the kana spacing (eki wa doko desu ka).
+   - Honorific suffixes after a name take a hyphen: tanaka-san, nanmei-sama. Suffixes that form one word don't: benkyōchū, igirisujin.
 3. **Script**
    - Learner-facing sentences use **hiragana only** until katakana is taught (build step 5). After that, loanwords go in katakana.
    - **No kanji** in learner-facing examples until a later step. This reference may use kanji, with readings.
@@ -194,7 +195,7 @@ Each entry gives the beginner rule, the nuance that matters, and the classic mis
 | place | ここ | そこ | あそこ | どこ |
 | polite / direction | こちら | そちら | あちら | どちら |
 - この/その/あの **must** take a noun: この ラーメン. ✗この ください → これを ください.
-- こちら is polite "this way / this person / here". Staff use it constantly (こちらへ どうぞ). どちらから ですか is the polite "where from?".
+- こちら is polite "this way / this person / here". Staff use it constantly (こちらへ どうぞ). どちらからですか is the polite "where from?".
 - それ also refers back to what was just said (それは いいですね).
 
 ### 3.20 Asking for recommendations
@@ -298,7 +299,7 @@ Staff use keigo (honorific/humble polite language). The learner only needs to re
 ### 4.5 Hotel (partly verified; see §9)
 | Japanese | Romaji | Meaning | Learner reply |
 |---|---|---|---|
-| チェックインですか | chekkuin desu ka | Checking in? | はい、よやく して います (I have a booking) |
+| チェックインですか | chekkuin desu ka | Checking in? | はい、よやくしています (I have a booking) |
 | おなまえを おねがいします / ごよやくの おなまえは | onamae o onegai shimasu / goyoyaku no onamae wa | Your name, please | 〜です |
 | パスポートを おねがいします / はいけん します | pasupōto o onegai shimasu / haiken shimasu | Passport please / may I see it | はい、どうぞ |
 | こちらに ごきにゅう ください | kochira ni gokinyū kudasai | Please fill this in | はい |
@@ -322,9 +323,9 @@ Common openers: where from, first time, food, chopsticks [search summary: Japan 
 
 | Question | Romaji | Meaning | Natural reply |
 |---|---|---|---|
-| どちらから ですか / どこから きましたか / おくには どちらですか | dochira kara desu ka / doko kara kimashita ka / okuni wa dochira desu ka | Where are you from? | イギリスから きました / ロンドンからです |
+| どちらからですか / どこから きましたか / おくには どちらですか | dochira kara desu ka / doko kara kimashita ka / okuni wa dochira desu ka | Where are you from? | イギリスから きました / ロンドンからです |
 | にほんは はじめてですか | nihon wa hajimete desu ka | First time in Japan? | いいえ、にかいめです / はい、はじめてです |
-| どのくらい いますか / いつまで いますか | dono kurai imasu ka / itsu made imasu ka | How long are you here? / until when? | にしゅうかんです / ろくがつ まで です |
+| どのくらい いますか / いつまで いますか | dono kurai imasu ka / itsu made imasu ka | How long are you here? / until when? | にしゅうかんです / ろくがつまでです |
 | かんこうですか / おしごとですか | kankō desu ka / oshigoto desu ka | Sightseeing or work? | かんこうです / りょこうです |
 | どこに いきましたか / これから どこに いきますか | doko ni ikimashita ka / korekara doko ni ikimasu ka | Where have you been / where next? | きょうとと ならに いきました / あした ひろしまに いきます |
 | にほんは どうですか | nihon wa dō desu ka | How do you like Japan? | すごく たのしいです / だいすきです |
@@ -371,7 +372,7 @@ Japanese listeners give frequent short feedback while the other person talks, ty
 | えいごで なんですか | eigo de nan desu ka | What is it in English? |
 | すみません、わかりません | sumimasen, wakarimasen | Sorry, I don't understand |
 | ちょっと わかりません | chotto wakarimasen | I don't quite understand (softer) |
-| すこし だけ わかります | sukoshi dake wakarimasu | I understand only a little |
+| すこしだけ わかります | sukoshi dake wakarimasu | I understand only a little |
 | かいて もらえますか | kaite moraemasu ka | Could you write it down? |
 | えいごは だいじょうぶですか | eigo wa daijōbu desu ka | Is English OK? (last resort) |
 | えっと… / あのう… | etto / anō | Um… (fillers while thinking; better than silence) |
@@ -393,9 +394,9 @@ Each unit: 2–3 core patterns, ~20 words, the lines the learner will hear, and 
 
 ### Unit 1: Introducing yourself
 - **Patterns:** [name]です / 〜から きました · [job]です / 〜を しています · にほんごを べんきょうしています
-- **Vocab:** はじめまして hajimemashite (nice to meet you), よろしく おねがいします yoroshiku onegai shimasu (pleased to meet you), なまえ namae (name), 〜じん ~jin (nationality), くに kuni (country), すんでいます sunde imasu (live), しごと shigoto (job), かいしゃいん kaishain (office worker), がくせい gakusei (student), せんせい sensei (teacher), いしゃ isha (doctor), エンジニアᴷ enjinia (engineer), たいしょく しています taishoku shite imasu (retired), にほんご nihongo, べんきょう benkyō (study), すこし sukoshi (a little), まだまだ madamada (still a long way), りょこう ryokō (trip), イギリス/アメリカ/オーストラリアᴷ.
-- **Will hear:** おなまえは? · どちらから ですか · おしごとは なんですか · にほんごが じょうずですね.
-- **Pitfalls:** no さん on your own name. Don't repeat わたしは. 〜から きました answers "where from" more naturally than ✗わたしは イギリスです. Hepburn: せんせい → "sensei" (not sensē).
+- **Vocab:** はじめまして hajimemashite (nice to meet you), よろしく おねがいします yoroshiku onegai shimasu (pleased to meet you), なまえ namae (name), 〜じん ~jin (nationality), くに kuni (country), すんでいます sunde imasu (live), しごと shigoto (job), かいしゃいん kaishain (office worker), がくせい gakusei (student), せんせい sensei (teacher), いしゃ isha (doctor), エンジニアᴷ enjinia (engineer), たいしょくしています taishoku shite imasu (retired), にほんご nihongo, べんきょう benkyō (study), すこし sukoshi (a little), まだまだ madamada (still a long way), りょこう ryokō (trip), イギリス/アメリカ/オーストラリアᴷ.
+- **Will hear:** おなまえは? · どちらからですか · おしごとは なんですか · にほんごが じょうずですね.
+- **Pitfalls:** no さん on your own name. Don't repeat わたしは. 〜から きました is the safest full answer to "where from". In reply to that question, イギリスです / イギリスからです (and a local's わたしは おおさかです) are also natural: context supplies "from" (an "unagi sentence"). Just don't open with わたしは イギリスです out of the blue. Hepburn: せんせい → "sensei" (not sensē).
 
 ### Unit 2: Talking about the trip
 - **Patterns:** 〜に いきました / いきます · [duration]です / 〜まで います · 〜は はじめてです / にかいめです
@@ -488,6 +489,11 @@ Add a row whenever a writer or reviewer finds a Japanese error. Newest at the bo
 | 2026-12-20 | ウィ taught with ウィスキー wisukī as the main example | Labels and menus mostly say ウイスキー uisukī. Use a word normally spelled with ウィ (ゴールデンウィーク, ハロウィン) | Pick examples whose usual spelling actually uses the combo (§2.2) |
 | 2026-12-20 | Romaji spacing of katakana compounds inconsistent: pointo kādo vs mineraruwōtā / jettokōsutā / famirīmāto in the same course; §2 says follow kana spacing, but §4.2/§7 split (pointo kādo, sofuto dorinku) | Pick one rule and state it in §2. Suggested: split loanword compounds at the source-word boundary (pointo kādo, mineraru wōtā, famirī māto) | One spacing rule for loanword compounds |
 | 2026-12-20 | "Katakana doesn't add a vowel to make it long, it uses a line" | Usually. Some loanwords keep a written vowel: ペイペイ peipei (PayPay), メイン mein | No false absolutes (§2.6) |
+| 2026-12-22 | §6 pitfall: "✗わたしは イギリスです sounds like 'I am Britain'"; talk.js repeated it while its own dialogue has わたしは おおさかです | As a reply to どちらからですか, (わたしは) イギリスです / イギリスからです is natural; から きました is just the safest full sentence | X は Y です leans on context ("unagi sentence"); don't mark it ✗ [UNAGI] |
+| 2026-12-22 | Kanji in learner-facing Unit 1 content: IT関係 (JOBS, word card, intro) | ITかんけい (Latin "IT" is normal in Japanese) | No kanji before the kanji step (§2.3) |
+| 2026-12-22 | JAPANESE.md wrote どちらから ですか / ろくがつ まで です / すこし だけ / よやく して います, against §2.4 | どちらからですか / ろくがつまでです / すこしだけ / よやくしています | Particles and です attach to the word before (§2.4) |
+| 2026-12-22 | "〜を しています suits fields and roles more than job titles" | It's "I work as": エンジニアを しています, せんせいを しています. Not for status nouns (✗がくせいを しています, ✗かいしゃいんを しています). Fields use 〜の しごとを しています | Say which nouns a pattern takes |
+| 2026-12-22 | Why-question taught as どうして にほんごを べんきょうしていますか | どうして にほんごを べんきょうしているんですか (〜んですか asks for an explanation) | Why-questions normally take の/んですか [BUNPRO-no] |
 
 ---
 
@@ -517,6 +523,8 @@ Inline keys → URLs. All were consulted for this file on 2026-12-20, except whe
 - **[LIKEJP-ff]** LIKE JAPAN, fast-food ordering (こちらでお召し上がりですか): https://www.likejapan.com/en/?p=59820
 - **[MIT]** MIT Global Languages, Japanese "Eating & drinking": https://gljapanese.mit.edu/?p=23
 - **[JOZU]** Replies to 日本語上手ですね: italki https://www.italki.com/post/question-207713 · Nihongo Shark https://nihongoshark.teachable.com/courses/76714/lectures/1127398 · Japanese Level Up https://japaneselevelup.com/?p=12631 · CARLA (U. Minnesota) https://archive.carla.umn.edu/speechacts/japanese/compliments/ex6.html
+- **[UNAGI]** Mango Languages, "What are unagi sentences in Japanese?": https://mangolanguages.com/resources/learn/grammar/japanese/what-are-unagi-sentences-in-japanese- · ダ・ヴィンチWeb (「僕は東京都だ」 for birthplace): https://ddnavi.com/news/696085/a/ (consulted 2026-12-22)
+- **[BUNPRO-no]** Bunpro, "Explain, contextualize, and ask questions with の": https://bunpro.jp/topics/context-is-king · elon.io "どう / どうして / なぜ": https://elon.io/grammar/japanese/questions/how-why-dou-doushite-naze (consulted 2026-12-22)
 - **[LJUNK]** LinguaJunkie, "Top 52 Japanese Mistakes That Beginners Make": https://www.linguajunkie.com/japanese/japanese-mistakes-by-learners
 - Small-talk question set (search summaries, not read in full): Japan Today https://japantoday.com/category/features/lifestyle/answering-the-tricky-'where-are-you-from-'-question-in-japan · taiken.co https://taiken.co/single/questions-youre-likely-to-be-asked-if-youre-a-foreigner-in-japan/
 - Hotel check-in (search summaries): YOLO Japan https://discover.yolo-japan.com/?p=1374 · japanhandbook https://japanhandbook.com/japanese-phrases-for-hotel-check-in-and-requests/

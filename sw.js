@@ -1,10 +1,10 @@
 // Offline support. Each release is one complete, versioned set of files: a phone runs on the old set
 // until the new set has fully downloaded, so it never mixes old and new files.
 // Bump VERSION on every release: changing this file is also what tells phones an update exists.
-const VERSION = 4;
+const VERSION = 5;
 const CACHE = 'nihongo-v' + VERSION;
 // Every file the app needs offline. Add new files here.
-const FILES = ['./', 'index.html', 'app.js', 'srs.js', 'kana.js', 'katakana.js', 'grammar.js', 'manifest.json', 'icons/192.png', 'icons/512.png'];
+const FILES = ['./', 'index.html', 'app.js', 'srs.js', 'kana.js', 'katakana.js', 'grammar.js', 'talk.js', 'manifest.json', 'icons/192.png', 'icons/512.png'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' skips the browser's own HTTP cache, so this really is the new version.

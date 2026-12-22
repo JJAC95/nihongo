@@ -63,13 +63,20 @@ Explained with the travel phrases from track 1, so the theory fits what you actu
 3. Grammar explainers: particles, word order, です/ます, with tap-to-break-down sentences.
 4. Japanese reference (JAPANESE.md), then Katakana: a second kana course taught as "same grid and
    rules, new shapes", next to the hiragana twins (menus, signs, loanwords).
-5. Conversation unit 1 (introductions) with all three practice modes.
+5. Conversation unit 1 (introductions): say cards (with 🎤), listen cards, and your own details filled in. (done)
 6. Units 2–8, added over the following weeks.
 7. Later: survival kanji (入口 entrance, 出口 exit, 駅 station, 円 yen, 男/女 toilets…).
 
 ## Later: polish
-- Bottom tab bar shifts sideways when switching tabs (seen on PC). Likely the scrollbar appearing
-  on long pages (Kana) and not short ones (Today); `scrollbar-gutter: stable` on `html` should fix it.
+- ~~Bottom tab bar shifts sideways on PC~~ (step 5: `scrollbar-gutter: stable`).
+- Say cards show the English of their line, and the same phrase can come up as a listen card in the same
+  round (よろしく…), which gives the answer away. Content pass when writing unit 2.
+- u1-l-nodoko always asks イギリスの どこですか, whatever country is set.
+- Hiragana lesson titles that start with a lone ゛ look broken at the start of a line.
+
+## Test week (Dec 2026 / Jan 2027)
+First real use on the phone, away from the PC. Notes go here when back: pain points, what felt slow,
+what was confusing, Japanese that felt wrong or unnatural.
 
 ## QA
 Before each step's commit, fresh reviewers (no memory of how it was built) read the plan and everything
