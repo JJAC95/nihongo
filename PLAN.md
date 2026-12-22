@@ -82,7 +82,14 @@ the screens look on a phone. Small fixes go in before the commit; bigger ones go
 - Bump `VERSION` in sw.js on every release, and add any new file to its `FILES` list.
 - Step 4: romaji Auto mode should count finished Talk units (`done('talk')`), replacing the unused `unitsDone`.
 - Step 4: give dialogue lines short explicit ids, so fixing a typo doesn't reset that card's progress.
-- Step 5: make the Kana screens take the course as a parameter (grid, readings, cards), so katakana reuses them.
+- ~~Make the Kana screens take the course as a parameter~~ (done in step 4).
+
+### Rules from the step 4 review (for step 5, Talk)
+- Talk units use `needs: { kana: n, kata: n, grammar: n }` for their prerequisites (already built: nudges link to where you're up to).
+  Course key `kana` means hiragana; `NAMES` in app.js gives the display names.
+- Listening ("pick the meaning") and the sentence builder don't fit the flip-card review: give cards a `type` and branch in reviewView.
+- The "me" screen's saved object needs the same defaults-merge as `settings`, and dialogue card ids come from a
+  stable line id, never from text filled in with personal details.
 
 ## Decided
 - Kana (hiragana + katakana) is its own section, separate from the Talk units. Katakana is suggested,
@@ -90,6 +97,7 @@ the screens look on a phone. Small fixes go in before the commit; bigger ones go
 - Talk units list the kana/grammar lessons they lean on and nudge ("try katakana 1–3 first") if those
   aren't done. A nudge with a link, never a lock.
 - Personal details (country, city, job) stay on the phone (an in-app "me" screen), never in the public repo.
+  Unit 1's word options must include イギリス / イングランド and エンジニア / ソフトウェアエンジニア / IT関係.
 - Teach じゃないです; recognise じゃありません. Unverified staff phrases in JAPANESE.md stay marked until checked on the trip.
 - Every content writer and Japanese reviewer reads JAPANESE.md first; reviewers add new errors to its mistakes log.
 - Hiragana starts from zero (あいうえお), taught as a system. The ones I already know will just be easy reviews.

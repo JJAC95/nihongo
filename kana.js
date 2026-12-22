@@ -97,3 +97,10 @@ export const LESSONS = [
 export const GRID = ['あいうえお', 'かきくけこ', 'さしすせそ', 'たちつてと', 'なにぬねの', 'はひふへほ',
   'まみむめも', 'や・ゆ・よ', 'らりるれろ', 'わ・・・を', 'ん・・・・'];
 export const GRID_VOICED = ['がぎぐげご', 'ざじずぜぞ', 'だぢづでど', 'ばびぶべぼ', 'ぱぴぷぺぽ'];
+
+// ---- Shared with katakana.js ----
+// Every katakana sits 0x60 after its hiragana twin in Unicode (か→カ, きゃ→キャ): same grid, new shapes.
+export const ROWS = { VOWELS, K, S, T, N, H, M, Y, R, W, VOICED, HALF, COMBOS };
+export const kata = s => [...s].map(ch => /[\u3041-\u3096]/.test(ch) ? String.fromCharCode(ch.charCodeAt(0) + 0x60) : ch).join('');
+// A row in katakana, keeping readings. Notes: the writer's note for that katakana, else its hiragana twin.
+export const toKata = (kana, notes = {}) => kana.map(([c, r]) => [kata(c), r, notes[kata(c)] ?? `twin of ${c}`]);

@@ -22,6 +22,8 @@ Append to it; don't rewrite history. Source keys like [TK-polite] point to §9.
    - Particles: は → **wa**, へ → **e**, を → **o**.
    - ん before a vowel or y → **n'**, only where it would otherwise be misread: きんえん kin'en (non-smoking), not "kinen". ん before b/m/p stays **n** (shinbun, sanpo, not "m").
    - っ doubles the next consonant (kitte, ippai); before ch it becomes **tch** (matcha, kotchi).
+   - Katakana foreign-sound combos: ファ fa, フィ fi, フェ fe, フォ fo, ティ ti, ディ di, トゥ tu, ドゥ du, ウィ wi, ウェ we, ウォ wo, シェ she, ジェ je, チェ che, ヴ vu (usually pronounced b). Write words as spelled on the sign: ウイスキー uisukī, not wisukī.
+   - Compound loanwords split in romaji where the English words split: pointo kādo, mineraru wōtā, famirī māto.
    - Romaji word spacing follows the kana spacing (eki wa doko desu ka).
 3. **Script**
    - Learner-facing sentences use **hiragana only** until katakana is taught (build step 5). After that, loanwords go in katakana.
@@ -481,6 +483,11 @@ Add a row whenever a writer or reviewer finds a Japanese error. Newest at the bo
 | 2026-12-20 | (research) Romaji "oishī" / "sensē" | oishii / sensei. ī only for katakana ー | Modified Hepburn [HEP] |
 | 2026-12-20 | (research) Hiragana for loanwords (びいる) | ビール, or avoid the word until step 5 | Loanwords are katakana (§2.3) |
 | 2026-12-20 | (research) Treating だいじょうぶです as "yes" | At the till it usually means "no thanks" | Context: offer → decline |
+| 2026-12-20 | Katakana lookalike tip: "ウ has a dot, ワ a left stroke, フ neither" | ウ has the dot AND the left stroke: ウ = ワ + dot, ワ = フ + left stroke, フ has neither (strokes: ウ 3, ワ 2, フ 1) | Check shape tips against the real strokes |
+| 2026-12-20 | "Particles are always written in hiragana, so ハ is always ha and ヘ always he" | "In normal text particles are hiragana, so inside a katakana word ハ is ha and ヘ is he." All-katakana text (old documents, telegrams, some stylised signs) writes particles as ハ/ヘ/ヲ | No false absolutes (§2.6) |
+| 2026-12-20 | ウィ taught with ウィスキー wisukī as the main example | Labels and menus mostly say ウイスキー uisukī. Use a word normally spelled with ウィ (ゴールデンウィーク, ハロウィン) | Pick examples whose usual spelling actually uses the combo (§2.2) |
+| 2026-12-20 | Romaji spacing of katakana compounds inconsistent: pointo kādo vs mineraruwōtā / jettokōsutā / famirīmāto in the same course; §2 says follow kana spacing, but §4.2/§7 split (pointo kādo, sofuto dorinku) | Pick one rule and state it in §2. Suggested: split loanword compounds at the source-word boundary (pointo kādo, mineraru wōtā, famirī māto) | One spacing rule for loanword compounds |
+| 2026-12-20 | "Katakana doesn't add a vowel to make it long, it uses a line" | Usually. Some loanwords keep a written vowel: ペイペイ peipei (PayPay), メイン mein | No false absolutes (§2.6) |
 
 ---
 

@@ -67,6 +67,7 @@
   label.opt input { margin-top: 5px; accent-color: var(--accent); }
   .wide { width: 100%; display: block; }
   a.btn {
+    margin-bottom: 12px;
     background: var(--accent); color: var(--on-accent); text-decoration: none; text-align: center;
     border-radius: 12px; padding: 14px 18px;
   }
@@ -100,6 +101,20 @@
   .chip small { color: var(--muted); }
   .chip.particle { border-color: var(--accent); }
   .chip.particle b, .chip.particle i { color: var(--accent); }
+  .subtabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .subtabs a {
+    flex: 1; text-align: center; padding: 10px 6px; min-height: 44px; border-radius: 10px; text-decoration: none;
+    color: var(--muted); border: 1px solid var(--line); background: var(--card); font-size: 15px;
+  }
+  .subtabs a[aria-current] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  a.nudge {
+    display: block; padding: 14px; margin-bottom: 12px; border-radius: 12px; text-decoration: none;
+    background: var(--accent); color: var(--on-accent); font-weight: 600;
+  }
+  .tiles small { display: block; font-size: 15px; color: var(--muted); }
+  ul.tips { padding-left: 20px; margin: 0 0 16px; }
+  ul.tips li { margin-bottom: 6px; }
+  ul.tips b { font-size: 20px; font-weight: 500; }
   h2 { margin: 24px 0 12px; }
   h3 { margin: 16px 0 8px; font-size: 16px; }
 </style>

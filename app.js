@@ -1,26 +1,31 @@
 import { review, due } from './srs.js';
-import { LESSONS, GRID, GRID_VOICED } from './kana.js';
+import { LESSONS, GRID, GRID_VOICED, kata } from './kana.js';
+import { KATAKANA } from './katakana.js';
 import { GRAMMAR, grammarCards } from './grammar.js';
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
 // ---- Saved state (progress + settings), kept in this browser ----
 const KEY = 'nihongo';
-const DEFAULTS = { progress: {}, settings: { romaji: 'auto' }, unitsDone: 0 };
+const DEFAULTS = { progress: {}, settings: { romaji: 'auto' } };
 const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
 // Settings merged one level deeper, so settings added later get their defaults on phones with older saves.
 const state = { ...DEFAULTS, ...saved, settings: { ...DEFAULTS.settings, ...saved.settings } };
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
 // ---- Courses: ordered lessons that unlock one at a time. Progress is state.<course>Lesson. ----
+const kanaCards = lessons => i => lessons[i].kana.map(([c, answer, note]) => ({ id: 'kana:' + c, jp: c, answer, note }));
 const COURSES = {
-  kana: { lessons: LESSONS, cards: i => LESSONS[i].kana.map(([c, answer, note]) => ({ id: 'kana:' + c, jp: c, answer, note })) },
+  kana: { lessons: LESSONS, cards: kanaCards(LESSONS) },
+  kata: { lessons: KATAKANA, cards: kanaCards(KATAKANA) },
   grammar: { lessons: GRAMMAR, cards: i => grammarCards(GRAMMAR[i]) },
 };
 const done = course => state[course + 'Lesson'] ?? 0;
+const NAMES = { kana: 'hiragana', kata: 'katakana', grammar: 'grammar' };
 const learnedCards = () => Object.entries(COURSES).flatMap(([name, c]) =>
   c.lessons.slice(0, done(name)).flatMap((_, i) => c.cards(i)));
-const READING = Object.fromEntries(LESSONS.flatMap(l => l.kana.map(([c, r]) => [c, r])));
+const READING = Object.fromEntries([...LESSONS, ...KATAKANA].flatMap(l => l.kana.map(([c, r]) => [c, r])));
+const BASIC_HIRAGANA = 10; // hiragana lessons 1–10 = the basic grid; katakana is suggested after these
 
 // ---- Helpers ----
 const attr = s => String(s).replaceAll('"', '&quot;'); // text going inside an HTML attribute
@@ -28,7 +33,7 @@ const AUTO_HIDE_AFTER = 2; // Auto mode: romaji goes behind the eye once this ma
 function romaji(text) {
   if (!text) return '';
   const { romaji: mode } = state.settings;
-  const hidden = mode === 'hide' || (mode === 'auto' && state.unitsDone >= AUTO_HIDE_AFTER);
+  const hidden = mode === 'hide' || (mode === 'auto' && done('talk') >= AUTO_HIDE_AFTER);
   return hidden
     ? `<div class="romaji"><button class="peek" data-act="peek" data-text="${attr(text)}" aria-label="Show romaji">👁</button></div>`
     : `<div class="romaji">${text}</div>`;
@@ -79,7 +84,7 @@ function reviewView() {
   const long = card.jp.length > 3 ? ' long' : '';
   const say = card.say ?? card.jp;
   // Blanked cards: audio and the full sentence only after the answer is shown.
-  const audio = say === card.jp || session.shown
+  const audio = (say === card.jp && !card.id.startsWith('kana:')) || session.shown
     ? `<button class="speak" data-act="speak" data-text="${attr(say)}" aria-label="Play audio">🔊</button>` : '';
   return `<p class="muted">${session.queue.length} left</p>
     <div class="card">
@@ -110,23 +115,57 @@ function lessonList(course) {
   }).join('');
 }
 
+// "Next: hiragana 3 · S row →", or nothing when the course is finished.
+function nextLesson(course) {
+  const n = done(course), l = COURSES[course].lessons[n];
+  return l ? `<a class="btn wide" href="#${course}/${n}">Next: ${NAMES[course]} ${n + 1} · ${l.title} →</a>` : '';
+}
+
+// Nudges for lessons a lesson builds on (lesson.needs = { course: n }). Links go to where you're up to.
+const needsNudges = l => Object.entries(l.needs ?? {}).filter(([c, n]) => done(c) < n).map(([c, n]) =>
+  `<a class="nudge" href="#${c}/${done(c)}">This builds on ${NAMES[c]} lessons up to ${n}: ${COURSES[c].lessons[n - 1].title}. Go to ${NAMES[c]} lesson ${done(c) + 1} →</a>`).join('');
+
 function lessonPage(course, i, body) {
   const l = COURSES[course].lessons[i];
   if (!l || i > done(course)) return VIEWS[course]();
   return `<a href="#${course}" class="back muted">‹ All lessons</a>
-    <h2>${i + 1}. ${l.title}</h2>${l.intro}${body(l)}
+    <h2>${i + 1}. ${l.title}</h2>${needsNudges(l)}${l.intro}${body(l)}
     <button class="wide" data-act="learn" data-course="${course}" data-lesson="${i}">${i < done(course) ? 'Practise again' : 'Learn these →'}</button>`;
 }
 
-function kanaHome() {
-  const learned = new Set(LESSONS.slice(0, done('kana')).flatMap(l => l.kana.map(k => k[0])));
-  return `<p class="muted">Tap any kana to hear it. Faded ones are still to come.</p>
-    ${chart(GRID, learned)}
-    <h3>With ゛ and ゜</h3>${chart(GRID_VOICED, learned)}
-    <h2>Lessons</h2>${lessonList('kana')}`;
+// Kana home for either alphabet: sub-tabs, the chart, a nudge, the lesson list.
+function kanaHome(course) {
+  const kataMode = course === 'kata';
+  const conv = kataMode ? kata : c => c;
+  const learned = new Set(COURSES[course].lessons.slice(0, done(course)).flatMap(l => l.kana.map(k => k[0])));
+  const tab = (c, label) => `<a href="#${c}" ${c === course ? 'aria-current="page"' : ''}>${label}</a>`;
+  const nudge = !kataMode && done('kana') >= BASIC_HIRAGANA && !done('kata')
+    ? `<a class="nudge" href="#kata">Ready for katakana? Same grid, same rules, new shapes →</a>`
+    : kataMode && done('kana') < BASIC_HIRAGANA
+      ? `<p class="muted">Works best after hiragana lessons 1–${BASIC_HIRAGANA} (the basic grid), but go ahead if you like.</p>` : '';
+  return `<div class="subtabs">${tab('kana', '<span lang="ja">ひらがな</span> Hiragana')}${tab('kata', '<span lang="ja">カタカナ</span> Katakana')}</div>
+    ${nudge}${nextLesson(course)}
+    <p class="muted">Tap any kana to hear it. Faded ones are still to come.</p>
+    ${chart(GRID.map(conv), learned)}
+    <h3>With ゛ and ゜</h3>${chart(GRID_VOICED.map(conv), learned)}
+    <h2>Lessons</h2>${lessonList(course)}`;
 }
-const kanaTiles = l => `<div class="tiles">${l.kana.map(([c, r]) =>
-  `<button data-act="speak" data-text="${c}"><span class="k" lang="ja">${c}</span>${r}</button>`).join('')}</div>`;
+
+// Lesson body: tiles for single kana (with the hiragana twin under katakana), a list for words, then shape tips.
+function kanaTiles(l) {
+  const isWords = l.kana.some(([c]) => [...c].length > 2);
+  // A katakana's hiragana twin sits 0x60 before it in Unicode (カ→か). Hiragana tiles get no twin.
+  const twin = c => /^[\u30a1-\u30f3]([ャュョ])?$/.test(c) ? [...c].map(ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)).join('') : '';
+  const body = isWords
+    ? l.kana.map(([c, r, note]) => `<div class="ex"><div class="exline"><span class="exjp" lang="ja">${c}</span>
+        <button class="speak" data-act="speak" data-text="${attr(c)}" aria-label="Play audio">🔊</button></div>
+        ${romaji(r)}<div class="muted">${note ?? ''}</div></div>`).join('')
+    : `<div class="tiles">${l.kana.map(([c, r]) => `<button data-act="speak" data-text="${attr(c)}">
+        <span class="k" lang="ja">${c}</span>${r}${twin(c) ? `<small lang="ja">${twin(c)}</small>` : ''}</button>`).join('')}</div>`;
+  const tips = isWords ? [] : l.kana.filter(([, , note]) => note && !note.startsWith('twin of '));
+  return body + (tips.length ? `<h3>Notes</h3><ul class="tips">${tips.map(([c, , note]) =>
+    `<li><b lang="ja">${c}</b> ${note}</li>`).join('')}</ul>` : '');
+}
 
 // ---- Grammar tab ----
 const example = ex => `<div class="ex">
@@ -143,23 +182,30 @@ const grammarExamples = l => `<h3>Examples</h3>${l.examples.map(example).join(''
 const VIEWS = {
   today() {
     const n = due(learnedCards(), state.progress).length;
-    if (!done('kana') && !done('grammar')) return `<p>Nothing to review yet.</p><a class="btn wide" href="#kana/0">Start kana lesson 1 →</a>`;
+    if (Object.keys(COURSES).every(c => !done(c))) return `<h2>ようこそ! Welcome</h2>
+      <p>Start with hiragana: the grid and the rules behind it. Letters you already know will just go fast.</p>
+      <a class="btn wide" href="#kana/0">Start hiragana lesson 1 →</a>
+      <p class="muted">Grammar is open any time too. Everything you learn comes back here for review.</p>`;
     return `<p class="muted">Due now</p><p class="big">${n}</p>
       ${n ? `<button class="wide" data-act="start">Start review</button>`
-          : `<p class="muted">All caught up. Come back later, or learn a new lesson.</p>`}`;
+          : `<p class="muted">All caught up. Come back later, or keep going:</p>
+             ${['kana', 'kata', 'grammar'].filter(c => c !== 'kata' || done('kata') || done('kana') >= BASIC_HIRAGANA).map(nextLesson).join('')}`}`;
   },
   review: () => session ? reviewView() : VIEWS.today(),
-  kana: arg => arg === undefined ? kanaHome() : lessonPage('kana', Number(arg), kanaTiles),
+  kana: arg => arg === undefined ? kanaHome('kana') : lessonPage('kana', Number(arg), kanaTiles),
+  kata: arg => arg === undefined ? kanaHome('kata') : lessonPage('kata', Number(arg), kanaTiles),
   grammar: arg => arg === undefined
     ? `<p class="muted">How sentences fit together: word order, then particles as role tags. Tap "Break it down" on any example to see each word's job.</p>
+       ${nextLesson('grammar')}
        <h2>Lessons</h2>${lessonList('grammar')}`
     : lessonPage('grammar', Number(arg), grammarExamples),
-  talk: () => `<p class="muted">Conversation units arrive in step 4.</p>`,
+  talk: () => `<p class="muted">Conversation units arrive in step 5.</p>`,
   settings() {
     const opt = (v, title, desc) => `<label class="opt">
       <input type="radio" name="romaji" value="${v}" ${state.settings.romaji === v ? 'checked' : ''}>
       <span><strong>${title}</strong><br><span class="muted">${desc}</span></span></label>`;
-    return `<h2>Romaji</h2>
+    return `<a href="#today" class="back muted">‹ Back</a>
+      <h2>Romaji</h2>
       ${opt('show', 'Always show', 'Romaji under every Japanese line.')}
       ${opt('hide', 'Hidden', 'Tap 👁 to peek when stuck.')}
       ${opt('auto', 'Auto', `Shown at first, hidden behind 👁 after ${AUTO_HIDE_AFTER} conversation units.`)}`;
@@ -170,8 +216,9 @@ const view = document.getElementById('view');
 function render() {
   const [hash, arg] = location.hash.slice(1).split('/');
   const tab = VIEWS[hash] ? hash : 'today';
+  const navTab = tab === 'kata' ? 'kana' : tab; // katakana lives under the Kana tab
   document.querySelectorAll('nav a').forEach(a =>
-    a.hash === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    a.hash === '#' + navTab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   view.innerHTML = VIEWS[tab](arg);
   scrollTo(0, 0);
 }
