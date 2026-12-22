@@ -73,6 +73,10 @@ Explained with the travel phrases from track 1, so the theory fits what you actu
   round (よろしく…), which gives the answer away. Content pass when writing unit 2.
 - u1-l-nodoko always asks イギリスの どこですか, whatever country is set.
 - Hiragana lesson titles that start with a lone ゛ look broken at the start of a line.
+- Romaji in explanations (step 5b) covers lesson intros and Talk card notes. Not yet tagged: kana/katakana tile notes
+  ("twin of が"), notes in katakana word lessons (きっぷ), Talk word meanings (イギリスじん = British).
+  Extend intro-romaji.test.mjs when they're tagged.
+- grammar.js: "question-word subjects take が, never は" is close to a false absolute (JAPANESE.md §2.6).
 
 ## Test week (Dec 2026 / Jan 2027)
 First real use on the phone, away from the PC. Notes go here when back: pain points, what felt slow,

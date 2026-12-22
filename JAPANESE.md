@@ -22,6 +22,8 @@ Append to it; don't rewrite history. Source keys like [TK-polite] point to §9.
    - Particles: は → **wa**, へ → **e**, を → **o**.
    - ん before a vowel or y → **n'**, only where it would otherwise be misread: きんえん kin'en (non-smoking), not "kinen". ん before b/m/p stays **n** (shinbun, sanpo, not "m").
    - っ doubles the next consonant (kitte, ippai); before ch it becomes **tch** (matcha, kotchi).
+   - A mark or small kana named on its own (not read as part of a word): ゛ **dakuten**, ゜ **handakuten**, ー **chōonpu**, っ/ッ **small tsu** (it has no sound of its own; plain "tsu" only when the text already says "small" right beside it). Small ゃゅょ/ァィェ take their vowel reading (ya, a) since they're always shown merging with a kana.
+   - In-text romaji tags (`data-r`): a bare suffix or particle cut out of a phrase has no hyphen or name (さん → san, は? → wa?); a 〜 in the kana becomes ~ (〜ています → ~te imasu).
    - Katakana foreign-sound combos: ファ fa, フィ fi, フェ fe, フォ fo, ティ ti, ディ di, トゥ tu, ドゥ du, ウィ wi, ウェ we, ウォ wo, シェ she, ジェ je, チェ che, ヴ vu (usually pronounced b). Write words as spelled on the sign: ウイスキー uisukī, not wisukī.
    - Compound loanwords split in romaji where the English words split: pointo kādo, mineraru wōtā, famirī māto.
    - Romaji word spacing follows the kana spacing (eki wa doko desu ka).

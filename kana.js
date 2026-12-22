@@ -58,16 +58,16 @@ export const LESSONS = [
     <p>Put <b>k</b> in front of each vowel: ka ki ku ke ko. That's it. Every row works like this.</p>
     <p>Say each one out loud as you tap it. The sound already follows the rule, so the shape is the only new thing to learn.</p>` },
   { title: 'S row: the first exception', kana: S, intro: `
-    <p>s + vowel, except one: <b>し is "shi"</b>, not "si". Japanese has no "si" sound; the s softens before i.</p>
+    <p>s + vowel, except one: <b><span lang="ja" data-r="">し</span> is "shi"</b>, not "si". Japanese has no "si" sound; the s softens before i.</p>
     <p>Remember the exceptions as rules ("s before i → sh") and you won't have to memorise them one by one.</p>` },
   { title: 'T row: two exceptions', kana: T, intro: `
-    <p>t + vowel, except: <b>ち chi</b> (t before i → ch) and <b>つ tsu</b> (t before u → ts).</p>
-    <p>Same idea as し: the "i" and "u" vowels change the consonant in front of them.</p>` },
+    <p>t + vowel, except: <b><span lang="ja" data-r="">ち</span> chi</b> (t before i → ch) and <b><span lang="ja" data-r="">つ</span> tsu</b> (t before u → ts).</p>
+    <p>Same idea as <span lang="ja" data-r="shi">し</span>: the "i" and "u" vowels change the consonant in front of them.</p>` },
   { title: 'N row', kana: N, intro: `
-    <p>Completely regular: na ni nu ne no. <b>の (no)</b> is also the "of / 's" particle you've met: わたしの = "my".</p>` },
+    <p>Completely regular: na ni nu ne no. <b><span lang="ja" data-r="">の</span> (no)</b> is also the "of / 's" particle you've met: <span lang="ja" data-r="watashi no">わたしの</span> = "my".</p>` },
   { title: 'H row: and two particles', kana: H, intro: `
-    <p>h + vowel, except <b>ふ fu</b>: a soft breath between h and f.</p>
-    <p>Two kana do double duty as particles: <b>は is read "wa"</b> when it marks the topic (わたしは…), and <b>へ is read "e"</b> when it means "towards".</p>` },
+    <p>h + vowel, except <b><span lang="ja" data-r="">ふ</span> fu</b>: a soft breath between h and f.</p>
+    <p>Two kana do double duty as particles: <b><span lang="ja" data-r="">は</span> is read "wa"</b> when it marks the topic (<span lang="ja" data-r="watashi wa">わたしは</span>…), and <b><span lang="ja" data-r="">へ</span> is read "e"</b> when it means "towards".</p>` },
   { title: 'M row', kana: M, intro: `<p>Completely regular: ma mi mu me mo.</p>` },
   { title: 'Y row: only three', kana: Y, intro: `
     <p>Only <b>ya yu yo</b>. "yi" and "ye" don't exist in modern Japanese, so the grid has gaps here.</p>
@@ -75,22 +75,22 @@ export const LESSONS = [
   { title: 'R row: the Japanese r', kana: R, intro: `
     <p>ra ri ru re ro. The Japanese r is a <b>quick tap</b> of the tongue behind the teeth, somewhere between r, l and d. Think of the "dd" in a fast American "ladder".</p>` },
   { title: 'W row and ん', kana: W, intro: `
-    <p><b>わ wa</b> and <b>を o</b>. を sounds like お but is only ever used as the object particle: みずを のむ <i>mizu o nomu</i>, "drink water".</p>
-    <p><b>ん n</b> is the only kana with no vowel. It closes a syllable: さん, せんせい.</p>` },
+    <p><b><span lang="ja" data-r="">わ</span> wa</b> and <b><span lang="ja" data-r="">を</span> o</b>. <span lang="ja" data-r="o">を</span> sounds like <span lang="ja" data-r="o">お</span> but is only ever used as the object particle: <span lang="ja" data-r="">みずを のむ</span> <i>mizu o nomu</i>, "drink water".</p>
+    <p><b><span lang="ja" data-r="">ん</span> n</b> is the only kana with no vowel. It closes a syllable: <span lang="ja" data-r="san">さん</span>, <span lang="ja" data-r="sensei">せんせい</span>.</p>` },
   { title: '゛ voicing: one rule, 20 sounds', kana: VOICED, intro: `
-    <p>Two small marks <b>゛</b> make a sound "voiced" (your throat buzzes). Try "k" then "g" with a hand on your throat.</p>
-    <p><b>k→g, s→z, t→d, h→b</b>. か→が, さ→ざ, た→だ, は→ば. The exceptions carry over: し→じ <b>ji</b>, ち→ぢ <b>ji</b>, つ→づ <b>zu</b>.</p>
+    <p>The two small dots <b><span lang="ja" data-r="dakuten">゛</span></b> make a sound "voiced" (your throat buzzes). Try "k" then "g" with a hand on your throat.</p>
+    <p><b>k→g, s→z, t→d, h→b</b>. <span lang="ja" data-r="ka">か</span>→<span lang="ja" data-r="ga">が</span>, <span lang="ja" data-r="sa">さ</span>→<span lang="ja" data-r="za">ざ</span>, <span lang="ja" data-r="ta">た</span>→<span lang="ja" data-r="da">だ</span>, <span lang="ja" data-r="ha">は</span>→<span lang="ja" data-r="ba">ば</span>. The exceptions carry over: <span lang="ja" data-r="shi">し</span>→<span lang="ja" data-r="">じ</span> <b>ji</b>, <span lang="ja" data-r="chi">ち</span>→<span lang="ja" data-r="">ぢ</span> <b>ji</b>, <span lang="ja" data-r="tsu">つ</span>→<span lang="ja" data-r="">づ</span> <b>zu</b>.</p>
     <p>You already know these shapes. You're only learning one rule.</p>` },
   { title: '゜ the p sounds', kana: HALF, intro: `
-    <p>A small circle <b>゜</b> works only on the h row: <b>h→p</b>. は→ぱ pa, ひ→ぴ pi, ふ→ぷ pu.</p>
-    <p>So the h row has three forms: は ha, ば ba, ぱ pa.</p>` },
+    <p>A small circle <b><span lang="ja" data-r="handakuten">゜</span></b> works only on the h row: <b>h→p</b>. <span lang="ja" data-r="ha">は</span>→<span lang="ja" data-r="">ぱ</span> pa, <span lang="ja" data-r="hi">ひ</span>→<span lang="ja" data-r="">ぴ</span> pi, <span lang="ja" data-r="fu">ふ</span>→<span lang="ja" data-r="">ぷ</span> pu.</p>
+    <p>So the h row has three forms: <span lang="ja" data-r="">は</span> ha, <span lang="ja" data-r="">ば</span> ba, <span lang="ja" data-r="">ぱ</span> pa.</p>` },
   { title: 'Combos: small ゃ ゅ ょ', kana: COMBOS, intro: `
-    <p>Take any <b>"i" kana</b> (き し ち に…) and add a <b>small</b> ゃ ゅ ょ. The two merge into one syllable: き+ゃ = <b>きゃ kya</b>.</p>
-    <p>The i-exceptions carry through: しゃ <b>sha</b>, ちゃ <b>cha</b>, じゃ <b>ja</b>. Size matters: きや (normal や) is two syllables, "ki-ya".</p>` },
+    <p>Take any <b>"i" kana</b> (<span lang="ja" data-r="ki shi chi ni">き し ち に</span>…) and add a <b>small</b> <span lang="ja" data-r="ya yu yo">ゃ ゅ ょ</span>. The two merge into one syllable: <span lang="ja" data-r="ki">き</span>+<span lang="ja" data-r="ya">ゃ</span> = <b><span lang="ja" data-r="">きゃ</span> kya</b>.</p>
+    <p>The i-exceptions carry through: <span lang="ja" data-r="">しゃ</span> <b>sha</b>, <span lang="ja" data-r="">ちゃ</span> <b>cha</b>, <span lang="ja" data-r="">じゃ</span> <b>ja</b>. Size matters: <span lang="ja" data-r="">きや</span> (normal <span lang="ja" data-r="ya">や</span>) is two syllables, "ki-ya".</p>` },
   { title: 'Small っ and long vowels', kana: WORDS, intro: `
-    <p><b>Small っ</b> = a tiny pause that doubles the next consonant: きて kite (come) vs きって <b>kitte</b> (stamp).</p>
-    <p><b>Long vowels</b> are written by adding a vowel: おかあさん <b>okāsan</b>. Two patterns to know: <b>おう</b> reads as a long o (がっこう gakkō) and <b>えい</b> as a long e (せんせい).</p>
-    <p>Length changes meaning (おばさん aunt, おばあさん grandmother), so hold long vowels for a full extra beat.</p>` },
+    <p><b>Small <span lang="ja" data-r="tsu">っ</span></b> = a tiny pause that doubles the next consonant: <span lang="ja" data-r="">きて</span> kite (come) vs <span lang="ja" data-r="">きって</span> <b>kitte</b> (stamp).</p>
+    <p><b>Long vowels</b> are written by adding a vowel: <span lang="ja" data-r="">おかあさん</span> <b>okāsan</b>. Two patterns to know: <b><span lang="ja" data-r="ō">おう</span></b> reads as a long o (<span lang="ja" data-r="">がっこう</span> gakkō) and <b><span lang="ja" data-r="ei">えい</span></b> as a long e (<span lang="ja" data-r="sensei">せんせい</span>).</p>
+    <p>Length changes meaning (<span lang="ja" data-r="obasan">おばさん</span> aunt, <span lang="ja" data-r="obāsan">おばあさん</span> grandmother), so hold long vowels for a full extra beat.</p>` },
 ];
 
 // Chart layout. ・ = a gap in the grid.

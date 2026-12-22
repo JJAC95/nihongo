@@ -40,13 +40,20 @@ const attr = s => String(s).replaceAll('"', '&quot;'); // text going inside an H
 const AUTO_HIDE_AFTER = 2; // Auto mode: romaji goes behind the eye once this many units are done
 // A unit is done when none of its lessons are left.
 const unitsDone = () => new Set(TALK.map(l => l.unit)).size - new Set(TALK.slice(done('talk')).map(l => l.unit)).size;
+const romajiHidden = () => state.settings.romaji === 'hide' || (state.settings.romaji === 'auto' && unitsDone() >= AUTO_HIDE_AFTER);
 function romaji(text) {
   if (!text) return '';
-  const { romaji: mode } = state.settings;
-  const hidden = mode === 'hide' || (mode === 'auto' && unitsDone() >= AUTO_HIDE_AFTER);
-  return hidden
+  return romajiHidden()
     ? `<div class="romaji"><button class="peek" data-act="peek" data-text="${attr(text)}" aria-label="Show romaji">👁</button></div>`
     : `<div class="romaji">${text}</div>`;
+}
+// Japanese inside explanations is tagged <span lang="ja" data-r="romaji">…</span>; this adds the romaji after it
+// (or a small 👁 when romaji is hidden). data-r="" means the reading is already written in the text.
+function withRomaji(html) {
+  if (!html) return '';
+  return html.replace(/<span lang="ja" data-r="([^"]*)">(.*?)<\/span>/g, (_, r, jp) => `<span lang="ja">${jp}</span>${!r ? ''
+    : romajiHidden() ? `&#8288;<button class="peek inline" data-act="peek" data-text="${attr(r)}" aria-label="Show romaji">👁</button>`
+    : ` <i class="ri">${r}</i>`}`); // &#8288; keeps the 👁 on the same line as its word
 }
 function speak(text) {
   const u = new SpeechSynthesisUtterance(text);
@@ -109,7 +116,7 @@ function reviewView() {
       <div class="jp${long}" lang="ja">${session.shown ? say : card.jp}</div>
       ${romaji(card.romaji)}
       ${audio}
-      ${session.shown ? `<div class="answer">${card.answer}</div><div class="note">${card.note ?? ''}</div>` : ''}
+      ${session.shown ? `<div class="answer">${card.answer}</div><div class="note">${withRomaji(card.note)}</div>` : ''}
     </div>
     ${gradeButtons()}`;
 }
@@ -128,7 +135,7 @@ function sayView(card) {
         <p class="muted">${h.en}</p><hr>` : ''}
       <p class="muted">You say</p><p class="answer">${card.prompt}</p>
       ${session.shown ? `<div class="jp long" lang="ja">${card.jp}</div>${romaji(card.romaji)}${speakBtn(card.jp)}
-        <div class="note">${card.note ?? ''}</div>` : ''}
+        <div class="note">${withRomaji(card.note)}</div>` : ''}
       ${session.heard ? `<p class="muted">Chrome heard: <span lang="ja">${session.heard}</span></p>` : ''}
     </div>
     ${Recognition ? `<button class="secondary wide mic" data-act="mic">🎤 Say it</button>` : ''}
@@ -144,7 +151,7 @@ function listenView(card) {
     <div class="card">
       <p class="muted">What did they say?</p>
       <button class="secondary wide" data-act="speak" data-text="${attr(card.jp)}">🔊 Play again</button>
-      ${picked ? `<div class="jp long" lang="ja">${card.jp}</div>${romaji(card.romaji)}<div class="note">${card.note ?? ''}</div>` : ''}
+      ${picked ? `<div class="jp long" lang="ja">${card.jp}</div>${romaji(card.romaji)}<div class="note">${withRomaji(card.note)}</div>` : ''}
     </div>
     ${card.opts.map(o => `<button class="wide choice ${style(o)}" data-act="pick" data-text="${attr(o)}">${o}</button>`).join('')}
     ${picked ? `<div class="actions"><button class="wide" data-act="${picked === card.en ? 'got' : 'again'}">${picked === card.en ? 'Right! Next →' : 'Next →'}</button></div>` : ''}`;
@@ -194,7 +201,7 @@ function lessonPage(course, i, body) {
   const l = COURSES[course].lessons[i];
   if (!l || i > done(course)) return VIEWS[course]();
   return `<a href="#${course}" class="back muted">‹ All lessons</a>
-    <h2>${i + 1}. ${l.title}</h2>${needsNudges(l, course === 'talk')}${l.intro}${body(l)}
+    <h2>${i + 1}. ${l.title}</h2>${needsNudges(l, course === 'talk')}${withRomaji(l.intro)}${body(l)}
     <button class="wide" data-act="learn" data-course="${course}" data-lesson="${i}">${i < done(course) ? 'Practise again' : 'Learn these →'}</button>`;
 }
 
@@ -229,7 +236,7 @@ function kanaTiles(l) {
         <span class="k" lang="ja">${c}</span>${r}${twin(c) ? `<small lang="ja">${twin(c)}</small>` : ''}</button>`).join('')}</div>`;
   const tips = isWords ? [] : l.kana.filter(([, , note]) => note && !note.startsWith('twin of '));
   return body + (tips.length ? `<h3>Notes</h3><ul class="tips">${tips.map(([c, , note]) =>
-    `<li><b lang="ja">${c}</b> ${note}</li>`).join('')}</ul>` : '');
+    `<li><b lang="ja">${c}</b> ${withRomaji(note)}</li>`).join('')}</ul>` : '');
 }
 
 // ---- Grammar tab ----
@@ -349,7 +356,10 @@ view.addEventListener('click', e => {
   else if (act === 'got') answer(true);
   else if (act === 'go') location.replace(b.dataset.href); // don't leave #review in history
   else if (act === 'speak') speak(b.dataset.text);
-  else if (act === 'peek') b.replaceWith(b.dataset.text);
+  else if (act === 'peek') {
+    if (b.classList.contains('inline')) b.outerHTML = ` <i class="ri">${b.dataset.text}</i>`; // same look as "Always show"
+    else b.replaceWith(b.dataset.text);
+  }
   else if (act === 'pick' && !session.picked) { session.picked = b.dataset.text; render(); }
   else if (act === 'mic') listenMic(b);
 });
